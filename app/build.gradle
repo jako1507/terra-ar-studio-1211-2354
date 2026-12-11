@@ -1,0 +1,84 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+// ARCore C API .so fayllari AAR ichidan olinadi (rasmiy hello_ar_c usuli).
+def arcoreNativeDir = layout.buildDirectory.dir("arcore-native").get().asFile.absolutePath
+
+configurations { arcoreNatives }
+
+android {
+    namespace 'com.terra.arstudio'
+    compileSdk 34
+    ndkVersion '26.3.11579264'
+
+    defaultConfig {
+        applicationId "com.terra.arstudio"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+        ndk { abiFilters 'arm64-v8a' }
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++20', '-frtti', '-fexceptions', '-O3', '-Wall'
+                arguments '-DANDROID_STL=c++_shared', "-DARCORE_LIBPATH=${arcoreNativeDir}/jni"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    kotlinOptions { jvmTarget = '17' }
+
+    packaging {
+        resources { excludes += '/META-INF/{AL2.0,LGPL2.1}' }
+    }
+}
+
+dependencies {
+    implementation 'com.google.ar:core:1.45.0'
+    arcoreNatives 'com.google.ar:core:1.45.0'
+    implementation 'androidx.core:core-ktx:1.13.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.activity:activity-ktx:1.9.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.8.2'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1'
+    implementation 'com.google.android.material:material:1.12.0'
+}
+
+tasks.register('extractArCoreNatives') {
+    outputs.upToDateWhen { false }
+    doFirst {
+        configurations.arcoreNatives.files.each { f ->
+            copy {
+                from zipTree(f)
+                into arcoreNativeDir
+                include 'jni/**/*'
+            }
+        }
+    }
+}
+
+tasks.whenTaskAdded { t ->
+    if ((t.name.contains('external') || t.name.contains('CMake')) && !t.name.contains('Clean')) {
+        t.dependsOn('extractArCoreNatives')
+    }
+}

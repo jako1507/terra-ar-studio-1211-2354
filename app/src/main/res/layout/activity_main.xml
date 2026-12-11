@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <android.opengl.GLSurfaceView
+        android:id="@+id/glSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Yuqori shisha holat paneli -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:layout_margin="12dp"
+        android:background="@drawable/bg_glass_top"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text="@string/status_boot"
+            android:textColor="@color/terra_text"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Pastki glassmorphism boshqaruv paneli -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:maxHeight="380dp"
+        android:fillViewport="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_glass"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/app_name"
+                    android:textColor="@color/terra_text"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLoad"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/btn_load"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="@string/panel_hint"
+                android:textColor="@color/terra_sub"
+                android:textSize="11sp" />
+
+            <!-- Uzunlik -->
+            <LinearLayout style="@style/SliderRow">
+                <TextView style="@style/SliderLabel" android:text="@string/label_length" />
+                <TextView android:id="@+id/tvLenVal" style="@style/SliderValue" />
+            </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderLength"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:value="6.0"
+                android:valueFrom="0.5"
+                android:valueTo="30.0"
+                android:stepSize="0.1" />
+
+            <!-- Eni -->
+            <LinearLayout style="@style/SliderRow">
+                <TextView style="@style/SliderLabel" android:text="@string/label_width" />
+                <TextView android:id="@+id/tvWidVal" style="@style/SliderValue" />
+            </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderWidth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:value="8.0"
+                android:valueFrom="0.5"
+                android:valueTo="30.0"
+                android:stepSize="0.1" />
+
+            <!-- Balandlik -->
+            <LinearLayout style="@style/SliderRow">
+                <TextView style="@style/SliderLabel" android:text="@string/label_height" />
+                <TextView android:id="@+id/tvHeiVal" style="@style/SliderValue" />
+            </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderHeight"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:value="5.5"
+                android:valueFrom="0.5"
+                android:valueTo="20.0"
+                android:stepSize="0.1" />
+
+            <!-- Burilish -->
+            <LinearLayout style="@style/SliderRow">
+                <TextView style="@style/SliderLabel" android:text="@string/label_rotation" />
+                <TextView android:id="@+id/tvRotVal" style="@style/SliderValue" />
+            </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderRotation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:value="0.0"
+                android:valueFrom="0.0"
+                android:valueTo="360.0"
+                android:stepSize="1.0" />
+
+            <!-- Qavat / Balandlik -->
+            <LinearLayout style="@style/SliderRow">
+                <TextView style="@style/SliderLabel" android:text="@string/label_elevation" />
+                <TextView android:id="@+id/tvEleVal" style="@style/SliderValue" />
+            </LinearLayout>
+            <com.google.android.material.slider.Slider
+                android:id="@+id/sliderElevation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:value="0.0"
+                android:valueFrom="0.0"
+                android:valueTo="15.0"
+                android:stepSize="0.1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPlace"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/btn_place" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReset"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/btn_reset"
+                    android:textColor="@color/terra_text" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="@color/terra_accent"
+        app:indicatorSize="56dp"
+        app:trackCornerRadius="4dp" />
+</FrameLayout>
